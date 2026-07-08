@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroNexus - Plataforma Premium Agrícola</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --luxury-gold: #16a34a;
+            --luxury-silver: #86efac;
+            --luxury-black: #1f2937;
+            --luxury-white: #ffffff;
+            --luxury-gray: #ecfdf5;
+            --luxury-dark: #4b5563;
+            --luxury-accent: #22c55e;
+            --luxury-shadow: rgba(34, 197, 94, 0.15);
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: var(--luxury-black);
+            background: linear-gradient(135deg, var(--luxury-gray) 0%, #f0fcf4 100%);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        /* Animações Luxuosas */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.5); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Menu de navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(227, 252, 236, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.15);
+            border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+            animation: fadeInUp 1s ease;
+        }
+
+        nav .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--luxury-black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        nav .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--luxury-gold), var(--luxury-accent));
+            border-radius: 1px;
+        }
+
+        .wheat-icon {
+            font-size: 1.8rem;
+            margin-right: 0.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            color: var(--luxury-gold);
+            filter: drop-shadow(0 2px 4px rgba(34, 197, 94, 0.25));
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--luxury-black);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            display: inline-block;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -10px;
+            right: -10px;
+            bottom: -5px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(192, 192, 192, 0.1) 100%);
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        nav a:hover {
+            color: var(--luxury-gold);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::before {
+            opacity: 1;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--luxury-gold), var(--luxury-silver));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Header Luxuoso */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.18) 0%, rgba(134, 239, 172, 0.18) 100%),
+                        url('https://source.unsplash.com/featured/1920x1080/?nature,field,green');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--luxury-black);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(34, 197, 94, 0.15) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(34, 197, 94, 0.05) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--luxury-accent);
+            text-shadow: 0 2px 10px rgba(34, 197, 94, 0.25);
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 2.5rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--luxury-black) 0%, var(--luxury-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .hero-button {
+            display: inline-block;
+            padding: 1.5rem 3.5rem;
+            background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-accent) 100%);
+            color: var(--luxury-white);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+            font-size: 1.1rem;
+            letter-spacing: 0.8px;
+            border: 2px solid var(--luxury-gold);
+            cursor: pointer;
+            min-height: 56px;
+            min-width: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            text-transform: uppercase;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(34, 197, 94, 0.6);
+            animation: glow 2s infinite;
+        }
+
+        .hero-button:active {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0.8rem 1rem;
+                flex-wrap: wrap;
+            }
+
+            nav .logo {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                height: 80vh;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-button {
+                padding: 0.9rem 1.8rem;
+                font-size: 0.85rem;
+            }
+
+            main {
+                max-width: 100%;
+                padding: 0 1rem;
+                margin: 4.5rem auto 2rem;
+            }
+
+            section {
+                padding: 1.8rem;
+                margin-bottom: 1.8rem;
+                border-radius: 12px;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+                border-bottom: 3px solid var(--luxury-gold);
+            }
+
+            p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .section-button {
+                padding: 0.8rem 1.6rem;
+                font-size: 0.85rem;
+                margin-top: 1rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.8rem;
+            }
+
+            nav .logo {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+
+            nav ul {
+                width: 100%;
+                flex-direction: row;
+                gap: 0.5rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .hero {
+                height: 70vh;
+            }
+
+            .hero-content {
+                padding: 0 1rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.8rem;
+            }
+
+            main {
+                margin: 4rem auto 1.5rem;
+            }
+
+            section {
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+                border-bottom: 3px solid var(--luxury-gold);
+            }
+
+            p {
+                font-size: 0.9rem;
+                text-align: left;
+            }
+
+            .section-button {
+                padding: 0.75rem 1.4rem;
+                font-size: 0.8rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            ul li {
+                margin-bottom: 0.3rem;
+            }
+
+            strong {
+                display: block;
+                margin-top: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                gap: 0.3rem;
+            }
+
+            nav a {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.6rem;
+                margin: 0 0.2rem;
+            }
+
+            .hero {
+                height: 60vh;
+            }
+
+            .hero-title {
+                font-size: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .hero-button {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.75rem;
+            }
+
+            main {
+                margin: 3.5rem auto 1rem;
+                padding: 0 0.8rem;
+            }
+
+            section {
+                padding: 1.2rem;
+                margin-bottom: 1.2rem;
+                border-radius: 10px;
+            }
+
+            h2 {
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+                border-bottom: 2px solid var(--luxury-gold);
+            }
+
+            p {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .section-button {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.75rem;
+            }
+
+            footer {
+                padding: 1.2rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            nav {
+                padding: 0.6rem;
+            }
+
+            nav .logo {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 0.2rem;
+            }
+
+            nav a {
+                font-size: 0.65rem;
+                padding: 0.25rem 0.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.3rem;
+            }
+
+            .hero-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.7rem;
+            }
+
+            section {
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            h2 {
+                font-size: 1rem;
+                border-bottom: 2px solid var(--luxury-gold);
+            }
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 6rem auto 4rem;
+            padding: 0 3rem;
+        }
+
+        section {
+            background: linear-gradient(135deg, var(--luxury-white) 0%, #f0fcf4 100%);
+            margin-bottom: 3rem;
+            padding: 3.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.12);
+            border-left: 6px solid var(--luxury-gold);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.03) 0%, rgba(192, 192, 192, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(34, 197, 94, 0.02) 50%, transparent 70%);
+            animation: shimmer 4s infinite;
+            pointer-events: none;
+        }
+
+        section:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(34, 197, 94, 0.15);
+            border-color: var(--luxury-gold);
+            animation: glow 3s infinite;
+            background: linear-gradient(135deg, var(--luxury-white) 0%, #f2fff7 100%);
+            color: var(--luxury-black);
+        }
+
+        section:hover h2 {
+            color: var(--luxury-black);
+            font-weight: 800;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        section:hover p {
+            color: var(--luxury-dark);
+            font-weight: 500;
+            line-height: 1.9;
+        }
+
+        .section-button {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-silver) 100%);
+            color: var(--luxury-black);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--luxury-gold);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            min-height: 52px;
+            min-width: 140px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.3);
+        }
+
+        .section-button:hover {
+            background: linear-gradient(135deg, var(--luxury-silver) 0%, var(--luxury-gold) 100%);
+            color: var(--luxury-black);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(34, 197, 94, 0.5);
+            animation: glow 2s infinite;
+        }
+
+        /* Estilos para Defensivos Agrícolas */
+        .defensives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .defensive-item {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .defensive-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15);
+            border-color: var(--luxury-gold);
+        }
+
+        .defensive-item h4 {
+            color: var(--luxury-black);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .defensive-desc {
+            color: var(--luxury-dark);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .defensive-price {
+            color: var(--luxury-gold);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .advisor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .advisor-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 249, 250, 0.95) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .advisor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 36px rgba(34, 197, 94, 0.15);
+            border-color: var(--luxury-gold);
+        }
+
+        .advisor-card h4 {
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+            color: var(--luxury-black);
+        }
+
+        .advisor-specialty {
+            font-size: 0.95rem;
+            color: var(--luxury-dark);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .advisor-desc {
+            color: var(--luxury-dark);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .advisor-price {
+            color: var(--luxury-gold);
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+        }
+
+        .buy-button {
+            background: linear-gradient(135deg, var(--luxury-gold) 0%, var(--luxury-silver) 100%);
+            color: var(--luxury-black);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .buy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+            background: linear-gradient(135deg, var(--luxury-silver) 0%, var(--luxury-gold) 100%);
+        }
+
+        /* Estilos para Carrinho de Compras */
+        #cart-items {
+            margin-top: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(34, 197, 94, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            border-left: 4px solid var(--luxury-gold);
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--luxury-black);
+        }
+
+        .cart-item-price {
+            color: var(--luxury-gold);
+            font-weight: 700;
+        }
+
+        .remove-item {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--luxury-dark);
+            font-style: italic;
+            padding: 2rem;
+        }
+
+        .checkout-button {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1rem;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .checkout-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.5);
+        }
+
+        #checkout-options {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            box-shadow: 0 8px 30px rgba(34, 197, 94, 0.08);
+        }
+
+        #checkout-options h3 {
+            margin-bottom: 1rem;
+            color: var(--luxury-black);
+            font-size: 1.3rem;
+        }
+
+        #checkout-options label {
+            display: block;
+            margin: 0.8rem 0 0.4rem;
+            color: var(--luxury-dark);
+            font-weight: 600;
+        }
+
+        .checkout-input {
+            width: 100%;
+            padding: 1rem 1.1rem;
+            border-radius: 15px;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            background: #fff;
+            color: var(--luxury-black);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        .checkout-input:focus {
+            border-color: var(--luxury-gold);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+        }
+
+        h2 {
+            color: var(--luxury-black);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            border-bottom: 4px solid var(--luxury-gold);
+            padding-bottom: 1rem;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--luxury-gold), var(--luxury-silver));
+            border-radius: 2px;
+        }
+
+        p {
+            color: var(--luxury-dark);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: justify;
+            font-weight: 400;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #f7fcf6 0%, #eaf9ed 100%);
+            color: var(--luxury-black);
+            text-align: center;
+            padding: 4rem 3rem;
+            margin-top: 5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border-top: 4px solid var(--luxury-gold);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(134, 239, 172, 0.03) 100%);
+            pointer-events: none;
+        }
+
+        footer p {
+            color: var(--luxury-black);
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(34, 197, 94, 0.08);
+        }
+
+        /* Estilos para listas e elementos adicionais */
+        ul {
+            font-size: 0.95rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        /* Touch feedback para mobile */
+        @media (hover: none) and (pointer: coarse) {
+            button:active,
+            a:active,
+            .section-button:active,
+            .hero-button:active {
+                opacity: 0.8;
+            }
+        }
+
+        /* Estilos para Calculadoras */
+        .calculator-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            background: #fff;
+            color: var(--luxury-black);
+            outline: none;
+            transition: all 0.25s ease;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
+        }
+
+        .calculator-input:focus {
+            border-color: var(--luxury-gold);
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.08);
+        }
+
+        .calculator-button {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .calculator-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .calculator-button:active {
+            transform: translateY(0);
+        }
+
+        .calculator-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #16a34a;
+            border-radius: 8px;
+            color: #1f2937;
+            font-weight: 600;
+            display: none;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .map-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 249, 250, 0.96) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .map-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(34, 197, 94, 0.16);
+        }
+
+        .map-card h4 {
+            margin-bottom: 0.8rem;
+            color: var(--luxury-black);
+            font-size: 1.25rem;
+            letter-spacing: 0.02em;
+        }
+
+        .map-card p {
+            margin-bottom: 1rem;
+            color: var(--luxury-dark);
+            line-height: 1.6;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 260px;
+            border: 1px solid rgba(34, 197, 94, 0.18);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 8px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="agronexus.html" class="logo"><span class="wheat-icon">🌾</span>AgroNexus</a>
+        <ul>
+            <li><a href="agronexus.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Cadastrar</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="#agronomos">Agrônomos</a></li>
+            <li><a href="#calculadoras-agricolas">Calculadoras</a></li>
+            <li><a href="#mapas-fazendas">Mapas</a></li>
+            <li><a href="loja.html">Loja</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Tecnologia Agrícola de Luxo</p>
+            <h1 class="hero-title">AgroNexus</h1>
+            <a href="#main-content" class="hero-button">Descobrir Excelência</a>
+        </div>
+    </section>
+
+    <main id="main-content">
+        <section>
+            <h2>Calendário Agrícola</h2>
+            <p>O calendário agrícola é uma ferramenta fundamental na Agronomia que organiza, ao longo do ano, as épocas ideais de plantio, manejo e colheita das culturas. Ele varia conforme o clima, o tipo de solo, a cultura e a região — especialmente em um país diverso como o Brasil. Seu uso permite melhor planejamento da produção, aumento da produtividade e redução de riscos, sendo essencial para uma agricultura mais eficiente e sustentável.</p>
+            <a class="section-button" href="calendario.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Simulador de Produtividade</h2>
+            <p>O simulador de produtividade é uma ferramenta usada na Agronomia para estimar o rendimento das culturas com base em fatores como clima, solo, manejo e uso de insumos. Muito aplicado no Brasil, ele auxilia na tomada de decisões, permitindo ao produtor planejar melhor a produção, reduzir riscos e otimizar resultados no campo.</p>
+            <a class="section-button" href="simulador.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Planejador de Plantio</h2>
+            <p>O planejador de plantio é uma ferramenta essencial na Agronomia que auxilia na organização das atividades agrícolas, definindo quando e como plantar cada cultura com base em fatores como clima, solo e recursos disponíveis. Muito utilizado no Brasil, ele contribui para um melhor aproveitamento da área, aumento da produtividade e maior eficiência no manejo das lavouras.</p>
+            <a class="section-button" href="planejador.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Serviços</h2>
+            <p>Os serviços oferecidos no site reúnem ferramentas e informações voltadas para otimizar a produção agrícola, como planejamento de plantio, simulação de produtividade e acompanhamento das atividades no campo. Inseridos no contexto da Agronomia e amplamente aplicáveis no Brasil, esses serviços auxiliam na tomada de decisões, aumentam a eficiência da produção e contribuem para uma agricultura mais moderna e sustentável.</p>
+            <a class="section-button" href="servicos.html">Saiba mais</a>
+        </section>
+
+        <section id="agronomos">
+            <h2>Agrônomos para Visita na Fazenda</h2>
+            <p>Selecione um agrônomo especializado para avaliar sua fazenda, com visitas técnicas personalizadas e preços definidos por tipo de serviço.</p>
+            <div class="advisor-grid">
+                <div class="advisor-card">
+                    <h4>Dr. Rafael Soares</h4>
+                    <p class="advisor-specialty">Solo & Nutrição</p>
+                    <p class="advisor-desc">Avaliação de solo, recomendações de corretivos e balanceamento de nutrientes.</p>
+                    <p class="advisor-price">R$ 750,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+                <div class="advisor-card">
+                    <h4>Eng. Agr. Mariana Costa</h4>
+                    <p class="advisor-specialty">Fitossanidade & Manejo Integrado</p>
+                    <p class="advisor-desc">Diagnóstico de pragas, doenças e recomendação de protocolos defensivos.</p>
+                    <p class="advisor-price">R$ 680,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+                <div class="advisor-card">
+                    <h4>Eng. Agr. Lucas Pereira</h4>
+                    <p class="advisor-specialty">Irrigação & Mecanização</p>
+                    <p class="advisor-desc">Planejamento de sistema de irrigação e otimização de maquinário na lavoura.</p>
+                    <p class="advisor-price">R$ 720,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+                <div class="advisor-card">
+                    <h4>Dra. Fernanda Lima</h4>
+                    <p class="advisor-specialty">Gestão de Produção & Sustentabilidade</p>
+                    <p class="advisor-desc">Estratégias de gestão, certificação e práticas sustentáveis para a fazenda.</p>
+                    <p class="advisor-price">R$ 810,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+                <div class="advisor-card">
+                    <h4>Eng. Agr. Thiago Ribeiro</h4>
+                    <p class="advisor-specialty">Sementes & Tecnologia de Plantio</p>
+                    <p class="advisor-desc">Seleção de sementes, plantio direto e sistemas de produção de alto rendimento.</p>
+                    <p class="advisor-price">R$ 690,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+                <div class="advisor-card">
+                    <h4>Eng. Agr. Carolina Silva</h4>
+                    <p class="advisor-specialty">Café & Fruticultura</p>
+                    <p class="advisor-desc">Consultoria de colheita, adubação e manejo de cafezais e pomares.</p>
+                    <p class="advisor-price">R$ 770,00 por visita</p>
+                    <a class="section-button" href="contato.html">Agendar Visita</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Artigos e Guias</h2>
+            <p>Os artigos e guias oferecem conteúdos informativos e práticos dentro da Agronomia, abordando técnicas de cultivo, manejo e tendências do setor. Aplicáveis ao contexto do Brasil, esses materiais ajudam produtores e profissionais a aprimorar conhecimentos, tomar melhores decisões e adotar práticas mais eficientes e sustentáveis no campo.</p>
+            <a class="section-button" href="artigos.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Pragas e Doenças</h2>
+            <p>O tema de pragas e doenças na Agronomia aborda os organismos e agentes que prejudicam o desenvolvimento das culturas, afetando a produtividade e a qualidade das lavouras. Muito relevante no Brasil, seu estudo permite identificar, prevenir e controlar esses problemas, contribuindo para uma produção agrícola mais saudável e eficiente.</p>
+            <a class="section-button" href="pragas.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Mercado e Notícias</h2>
+            <p>A seção de mercado e notícias reúne informações atualizadas sobre preços, tendências e acontecimentos do setor agrícola, auxiliando produtores e profissionais da Agronomia na tomada de decisões estratégicas. No contexto do Brasil, esse conteúdo permite acompanhar o cenário econômico e as oportunidades do agronegócio, contribuindo para uma gestão mais eficiente e competitiva.</p>
+            <a class="section-button" href="mercado.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Drones e Tecnologias</h2>
+            <p>Drones e tecnologias digitais estão revolucionando a agronomia ao permitir o monitoramento rápido e preciso das lavouras. Com sensores e imagens aéreas, é possível identificar problemas como pragas e falhas no plantio, facilitando decisões mais eficientes e sustentáveis no campo.</p>
+            <a class="section-button" href="drones.html">Saiba mais</a>
+        </section>
+
+        <section>
+            <h2>Loja de Defensivos</h2>
+            <p>Confira herbicidas, inseticidas e fungicidas em uma página exclusiva para compra, com opções de pagamento e entrega.</p>
+            <a class="section-button" href="loja.html">Visitar Loja</a>
+        </section>
+
+        <section id="mapas-fazendas">
+            <h2>🗺️ Mapas Interativos de Fazendas</h2>
+            <p>Explore mapas interativos de fazendas reais da região, incluindo a Fazenda Mandaguari em Indianópolis e outras propriedades próximas.</p>
+            <div class="map-grid">
+                <div class="map-card">
+                    <h4>Fazenda Mandaguari - Indianópolis</h4>
+                    <p>Veja a localização precisa da Fazenda Mandaguari e o entorno agrícola em Indianópolis, MG.</p>
+                    <div class="map-frame">
+                        <iframe src="https://maps.google.com/maps?q=Fazenda%20Mandaguari%20Indianopolis&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="map-card">
+                    <h4>Fazenda Vale do Pontal - Marília</h4>
+                    <p>Mapeie a posição de uma fazenda tradicional na região de Marília para comparação e análise de território.</p>
+                    <div class="map-frame">
+                        <iframe src="https://maps.google.com/maps?q=Fazenda%20Vale%20do%20Pontal%20Marilia&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="map-card">
+                    <h4>Fazenda São Luiz - Tupã</h4>
+                    <p>Localize outra fazenda da região oeste paulista com fácil inspeção de acesso rodoviário e terreno.</p>
+                    <div class="map-frame">
+                        <iframe src="https://maps.google.com/maps?q=Fazenda%20S%C3%A3o%20Luiz%20Tupa&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calculadoras-agricolas">
+            <h2>📊 Calculadoras Agrícolas</h2>
+            <p>Ferramentas essenciais para calcular produtividade, custos, densidade de plantio e muito mais. Utilize as calculadoras abaixo para otimizar seus processos agrícolas e tomar decisões mais informadas.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2.5rem;">
+                
+                <!-- CALCULADORA DE PRODUTIVIDADE -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">🌾 Produtividade</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Peso Total Colhido (kg)</label>
+                    <input type="number" id="peso-total" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 15000" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Área de Plantio (hectares)</label>
+                    <input type="number" id="area-plantio" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 10" />
+                    
+                    <button onclick="calcularProdutividade()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-produtividade" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE DENSIDADE DE PLANTIO -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">📍 Densidade de Plantio</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Espaçamento entre Linhas (cm)</label>
+                    <input type="number" id="espacamento-linhas" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 45" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Espaçamento entre Plantas (cm)</label>
+                    <input type="number" id="espacamento-plantas" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 20" />
+                    
+                    <button onclick="calcularDensidadePlantio()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-densidade" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE CONSUMO DE ÁGUA -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">💧 Consumo de Água</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Evapotranspiração (ETo) mm/dia</label>
+                    <input type="number" id="eto-consumo" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 5.5" step="0.1" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Coeficiente da Cultura (Kc)</label>
+                    <input type="number" id="kc-consumo" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 1.0" step="0.1" />
+                    
+                    <button onclick="calcularConsumoAgua()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-agua" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE CUSTO DE PRODUÇÃO -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">💰 Custo de Produção</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Custo Total (R$)</label>
+                    <input type="number" id="custo-total" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 50000" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Área (hectares)</label>
+                    <input type="number" id="area-custo" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 10" />
+                    
+                    <button onclick="calcularCustoProduccao()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-custo" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE CONVERSÃO DE UNIDADES -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">🔄 Conversão de Unidades</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Valor</label>
+                    <input type="number" id="valor-conversao" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 1000" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Converter de</label>
+                    <select id="tipo-conversao-origem" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;">
+                        <option value="sc-ha">Sacas por Hectare (sc/ha)</option>
+                        <option value="kg-ha">Kg por Hectare (kg/ha)</option>
+                        <option value="t-ha">Toneladas por Hectare (t/ha)</option>
+                    </select>
+                    
+                    <button onclick="calcularConversao()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Converter</button>
+                    <p id="resultado-conversao" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE LUCRO/MARGEM -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">📈 Lucro e Margem</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Receita Total (R$)</label>
+                    <input type="number" id="receita-lucro" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 100000" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Custo Total (R$)</label>
+                    <input type="number" id="custo-lucro" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 60000" />
+                    
+                    <button onclick="calcularLucro()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-lucro" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+                <!-- CALCULADORA DE FERTILIZANTE -->
+                <div style="background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(248,249,250,0.95) 100%); border: 1px solid rgba(34,197,94,0.2); border-radius: 20px; padding: 1.8rem; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+                    <h3 style="color: #16a34a; font-size: 1.3rem; margin-bottom: 1.2rem; border-bottom: 2px solid #22c55e; padding-bottom: 0.5rem;">🧪 Dosagem de Fertilizante</h3>
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Recomendação (kg/ha)</label>
+                    <input type="number" id="recomendacao-fert" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 200" />
+                    
+                    <label style="display: block; margin-bottom: 0.8rem; color: #4b5563; font-weight: 600; font-size: 0.9rem;">Área de Plantio (hectares)</label>
+                    <input type="number" id="area-fert" style="width: 100%; padding: 0.8rem; border: 1px solid rgba(34,197,94,0.25); border-radius: 10px; margin-bottom: 1rem; font-size: 0.95rem;" placeholder="Ex: 10" />
+                    
+                    <button onclick="calcularFertilizante()" style="width: 100%; padding: 0.9rem; background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(34,197,94,0.3);">Calcular</button>
+                    <p id="resultado-fert" style="margin-top: 1rem; padding: 1rem; background: rgba(34,197,94,0.1); border-left: 4px solid #16a34a; border-radius: 8px; color: #1f2937; font-weight: 600; display: none;"></p>
+                </div>
+
+            </div>
+        </section>
+
+        <section>
+            <h2>Defensivos Agrícolas - Soja</h2>
+            <p>Defensivos mais utilizados para plantações de soja no Brasil, com preços atualizados e recomendações de uso.</p>
+            <div class="defensives-grid">
+                <div class="defensive-item">
+                    <h4>Roundup</h4>
+                    <p class="defensive-desc">Herbicida sistêmico à base de glyphosate para controle de plantas daninhas</p>
+                    <p class="defensive-price">R$ 45,90/L</p>
+                    <button class="buy-button" onclick="addToCart('Roundup', 45.90)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Karate</h4>
+                    <p class="defensive-desc">Inseticida piretroide à base de lambda-cyhalothrin para controle de lagartas</p>
+                    <p class="defensive-price">R$ 89,50/L</p>
+                    <button class="buy-button" onclick="addToCart('Karate', 89.50)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Folicur</h4>
+                    <p class="defensive-desc">Fungicida triazol à base de tebuconazole para controle de doenças foliares</p>
+                    <p class="defensive-price">R$ 67,30/L</p>
+                    <button class="buy-button" onclick="addToCart('Folicur', 67.30)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Defensivos Agrícolas - Milho</h2>
+            <p>Principais defensivos para plantações de milho, essenciais para proteção contra pragas e doenças.</p>
+            <div class="defensives-grid">
+                <div class="defensive-item">
+                    <h4>Primoleo</h4>
+                    <p class="defensive-desc">Herbicida à base de atrazine para controle de plantas daninhas</p>
+                    <p class="defensive-price">R$ 38,70/L</p>
+                    <button class="buy-button" onclick="addToCart('Primoleo', 38.70)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Lorsban</h4>
+                    <p class="defensive-desc">Inseticida organofosforado à base de chlorpyrifos para controle de pragas</p>
+                    <p class="defensive-price">R$ 72,40/L</p>
+                    <button class="buy-button" onclick="addToCart('Lorsban', 72.40)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Priori</h4>
+                    <p class="defensive-desc">Fungicida estrobilurina à base de azoxystrobin para doenças foliares</p>
+                    <p class="defensive-price">R$ 94,20/L</p>
+                    <button class="buy-button" onclick="addToCart('Priori', 94.20)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Defensivos Agrícolas - Café</h2>
+            <p>Defensivos específicos para cafezais, com foco na proteção contra ferrugem e broca-do-café.</p>
+            <div class="defensives-grid">
+                <div class="defensive-item">
+                    <h4>Opera</h4>
+                    <p class="defensive-desc">Fungicida para controle da ferrugem do cafeeiro</p>
+                    <p class="defensive-price">R$ 156,80/L</p>
+                    <button class="buy-button" onclick="addToCart('Opera', 156.80)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Engeo</h4>
+                    <p class="defensive-desc">Inseticida para controle da broca-do-café</p>
+                    <p class="defensive-price">R$ 98,30/L</p>
+                    <button class="buy-button" onclick="addToCart('Engeo', 98.30)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Diuron</h4>
+                    <p class="defensive-desc">Herbicida para controle de plantas daninhas</p>
+                    <p class="defensive-price">R$ 42,90/L</p>
+                    <button class="buy-button" onclick="addToCart('Diuron', 42.90)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Defensivos Agrícolas - Cana-de-Açúcar</h2>
+            <p>Defensivos para plantações de cana, com ênfase no controle de pragas e doenças específicas.</p>
+            <div class="defensives-grid">
+                <div class="defensive-item">
+                    <h4>Confidor</h4>
+                    <p class="defensive-desc">Inseticida neonicotinoide à base de imidacloprid para cigarrinha</p>
+                    <p class="defensive-price">R$ 124,50/L</p>
+                    <button class="buy-button" onclick="addToCart('Confidor', 124.50)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Derosal</h4>
+                    <p class="defensive-desc">Fungicida benzimidazol à base de carbendazim para doenças foliares</p>
+                    <p class="defensive-price">R$ 58,90/L</p>
+                    <button class="buy-button" onclick="addToCart('Derosal', 58.90)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Aminotriazol</h4>
+                    <p class="defensive-desc">Herbicida para controle de plantas daninhas</p>
+                    <p class="defensive-price">R$ 76,40/L</p>
+                    <button class="buy-button" onclick="addToCart('Aminotriazol', 76.40)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Defensivos Agrícolas - Trigo</h2>
+            <p>Defensivos específicos para plantações de trigo, com foco no controle de ferrugem, brusone e plantas daninhas.</p>
+            <div class="defensives-grid">
+                <div class="defensive-item">
+                    <h4>Folicur</h4>
+                    <p class="defensive-desc">Fungicida triazol para controle da ferrugem do trigo</p>
+                    <p class="defensive-price">R$ 142,30/L</p>
+                    <button class="buy-button" onclick="addToCart('Folicur (Trigo)', 142.30)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>Derosal</h4>
+                    <p class="defensive-desc">Fungicida para controle do brusone do trigo</p>
+                    <p class="defensive-price">R$ 68,70/L</p>
+                    <button class="buy-button" onclick="addToCart('Derosal (Trigo)', 68.70)">Comprar</button>
+                </div>
+                <div class="defensive-item">
+                    <h4>DMA</h4>
+                    <p class="defensive-desc">Herbicida à base de 2,4-D para controle de plantas daninhas de folha larga</p>
+                    <p class="defensive-price">R$ 34,90/L</p>
+                    <button class="buy-button" onclick="addToCart('DMA', 34.90)">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="shopping-cart">
+            <h2>🛒 Carrinho de Compras</h2>
+            <div id="cart-items">
+                <p class="empty-cart">Seu carrinho está vazio</p>
+            </div>
+            <div id="checkout-options" style="display: none;">
+                <h3>Forma de Pagamento</h3>
+                <label for="payment-method">Escolha a forma de pagamento</label>
+                <select id="payment-method" class="checkout-input">
+                    <option value="">Selecione...</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Débito">Cartão de Débito</option>
+                    <option value="Crédito">Cartão de Crédito</option>
+                </select>
+
+                <label for="customer-address">Endereço de Entrega</label>
+                <input id="customer-address" class="checkout-input" type="text" placeholder="Rua, número, bairro, cidade, estado" />
+
+                <label for="customer-cep">CEP</label>
+                <input id="customer-cep" class="checkout-input" type="text" placeholder="00000-000" />
+            </div>
+            <div id="cart-total" style="display: none;">
+                <p><strong>Total: R$ <span id="total-amount">0,00</span></strong></p>
+                <button class="checkout-button" onclick="checkout()">Finalizar Compra</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Como Acessar o Sistema</h2>
+            <p>Para acessar as ferramentas avançadas do AgroNexus, faça login no sistema. O login permite acesso personalizado às funcionalidades como simuladores, planejadores e relatórios detalhados.</p>
+            <p style="margin-top: 1rem;"><strong>Usuário de Demonstração:</strong></p>
+            <ul style="margin-top: 0.5rem; padding-left: 2rem;">
+                <li><strong>Email:</strong> user@agronexus.com</li>
+                <li><strong>Senha:</strong> Agro1234</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Criar Nova Conta:</strong> Se você não tem uma conta, clique em "Cadastrar" no menu de navegação para criar uma nova conta gratuitamente. Após o cadastro, faça login normalmente.</p>
+            <p style="margin-top: 1rem;">Após o login, você verá uma mensagem de boas-vindas no cabeçalho e poderá acessar a área "Minha Conta". Para sair, clique em "Sair" no menu de navegação.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AgroNexus - Excelência e Inovação na Agricultura Brasileira</p>
+    </footer>
+    <script>
+        // ===== FUNÇÕES DAS CALCULADORAS AGRÍCOLAS =====
+
+        // Calculadora de Produtividade
+        function calcularProdutividade() {
+            const pesoTotal = parseFloat(document.getElementById('peso-total').value);
+            const areaPlantio = parseFloat(document.getElementById('area-plantio').value);
+            const resultado = document.getElementById('resultado-produtividade');
+
+            if (!pesoTotal || !areaPlantio || pesoTotal <= 0 || areaPlantio <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            const produtividadeKgHa = pesoTotal / areaPlantio;
+            const produtividadeSacasHa = produtividadeKgHa / 60; // 1 saca = 60kg
+
+            resultado.innerHTML = `
+                <strong>📊 Resultado da Produtividade:</strong><br>
+                Produtividade: <strong>${produtividadeKgHa.toFixed(2)} kg/ha</strong><br>
+                Equivalente: <strong>${produtividadeSacasHa.toFixed(2)} sacas/ha</strong>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Densidade de Plantio
+        function calcularDensidadePlantio() {
+            const espacamentoLinhas = parseFloat(document.getElementById('espacamento-linhas').value);
+            const espacamentoPlanta = parseFloat(document.getElementById('espacamento-plantas').value);
+            const resultado = document.getElementById('resultado-densidade');
+
+            if (!espacamentoLinhas || !espacamentoPlanta || espacamentoLinhas <= 0 || espacamentoPlanta <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            // Cálculo: (10000 m²) / (espaçamento linhas cm * espaçamento plantas cm) * 10000
+            const densidadePlantasM2 = 10000 / ((espacamentoLinhas / 100) * (espacamentoPlanta / 100));
+            const densidadePlantasHa = densidadePlantasM2 * 10000;
+
+            resultado.innerHTML = `
+                <strong>📍 Resultado da Densidade:</strong><br>
+                Plantas por m²: <strong>${densidadePlantasM2.toFixed(2)}</strong><br>
+                Plantas por hectare: <strong>${Math.round(densidadePlantasHa).toLocaleString('pt-BR')}</strong>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Consumo de Água
+        function calcularConsumoAgua() {
+            const eto = parseFloat(document.getElementById('eto-consumo').value);
+            const kc = parseFloat(document.getElementById('kc-consumo').value);
+            const resultado = document.getElementById('resultado-agua');
+
+            if (!eto || !kc || eto <= 0 || kc <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            const etrDiaria = eto * kc;
+            const etrMensal = etrDiaria * 30;
+            const etrSemanal = etrDiaria * 7;
+
+            resultado.innerHTML = `
+                <strong>💧 Resultado do Consumo de Água:</strong><br>
+                ETr diária: <strong>${etrDiaria.toFixed(2)} mm/dia</strong><br>
+                ETr semanal: <strong>${etrSemanal.toFixed(2)} mm/semana</strong><br>
+                ETr mensal: <strong>${etrMensal.toFixed(2)} mm/mês</strong><br>
+                <small>Recomenda-se ativar irrigação quando atingir ~70% da ETr</small>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Custo de Produção
+        function calcularCustoProduccao() {
+            const custoTotal = parseFloat(document.getElementById('custo-total').value);
+            const area = parseFloat(document.getElementById('area-custo').value);
+            const resultado = document.getElementById('resultado-custo');
+
+            if (!custoTotal || !area || custoTotal <= 0 || area <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            const custoPorHectare = custoTotal / area;
+            const custoPorAre = custoPorHectare / 100;
+
+            resultado.innerHTML = `
+                <strong>💰 Resultado do Custo de Produção:</strong><br>
+                Custo por hectare: <strong>R$ ${custoPorHectare.toFixed(2)}</strong><br>
+                Custo por 100m²: <strong>R$ ${custoPorAre.toFixed(2)}</strong><br>
+                Custo total: <strong>R$ ${custoTotal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Conversão de Unidades
+        function calcularConversao() {
+            const valor = parseFloat(document.getElementById('valor-conversao').value);
+            const tipoOrigem = document.getElementById('tipo-conversao-origem').value;
+            const resultado = document.getElementById('resultado-conversao');
+
+            if (!valor || valor <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira um valor válido!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            let resultados = {};
+            
+            if (tipoOrigem === 'sc-ha') {
+                // De sacas/ha para kg/ha e t/ha
+                resultados.kgha = valor * 60;
+                resultados.tha = resultados.kgha / 1000;
+                resultado.innerHTML = `
+                    <strong>🔄 Resultado da Conversão:</strong><br>
+                    ${valor.toFixed(2)} sc/ha = <strong>${resultados.kgha.toFixed(2)} kg/ha</strong><br>
+                    ${valor.toFixed(2)} sc/ha = <strong>${resultados.tha.toFixed(2)} t/ha</strong>
+                `;
+            } else if (tipoOrigem === 'kg-ha') {
+                // De kg/ha para sc/ha e t/ha
+                resultados.scha = valor / 60;
+                resultados.tha = valor / 1000;
+                resultado.innerHTML = `
+                    <strong>🔄 Resultado da Conversão:</strong><br>
+                    ${valor.toFixed(2)} kg/ha = <strong>${resultados.scha.toFixed(2)} sc/ha</strong><br>
+                    ${valor.toFixed(2)} kg/ha = <strong>${resultados.tha.toFixed(2)} t/ha</strong>
+                `;
+            } else if (tipoOrigem === 't-ha') {
+                // De t/ha para kg/ha e sc/ha
+                resultados.kgha = valor * 1000;
+                resultados.scha = resultados.kgha / 60;
+                resultado.innerHTML = `
+                    <strong>🔄 Resultado da Conversão:</strong><br>
+                    ${valor.toFixed(2)} t/ha = <strong>${resultados.kgha.toFixed(2)} kg/ha</strong><br>
+                    ${valor.toFixed(2)} t/ha = <strong>${resultados.scha.toFixed(2)} sc/ha</strong>
+                `;
+            }
+
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Lucro e Margem
+        function calcularLucro() {
+            const receita = parseFloat(document.getElementById('receita-lucro').value);
+            const custo = parseFloat(document.getElementById('custo-lucro').value);
+            const resultado = document.getElementById('resultado-lucro');
+
+            if (!receita || !custo || receita <= 0 || custo <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            const lucro = receita - custo;
+            const margemLucro = (lucro / receita) * 100;
+            const margemContribuicao = ((receita - custo) / receita) * 100;
+
+            const statusCor = lucro >= 0 ? '#22c55e' : '#dc3545';
+
+            resultado.innerHTML = `
+                <strong>📈 Resultado da Análise de Lucro:</strong><br>
+                Lucro: <span style="color: ${statusCor}; font-weight: 800;">R$ ${lucro.toFixed(2).replace('.', ',')}</span><br>
+                Margem de Lucro: <span style="color: ${statusCor}; font-weight: 800;">${margemLucro.toFixed(2)}%</span><br>
+                Taxa de Cobertura: <strong>${((receita/custo)*100).toFixed(2)}%</strong>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // Calculadora de Fertilizante
+        function calcularFertilizante() {
+            const recomendacao = parseFloat(document.getElementById('recomendacao-fert').value);
+            const area = parseFloat(document.getElementById('area-fert').value);
+            const resultado = document.getElementById('resultado-fert');
+
+            if (!recomendacao || !area || recomendacao <= 0 || area <= 0) {
+                resultado.textContent = '⚠️ Por favor, insira valores válidos!';
+                resultado.style.display = 'block';
+                return;
+            }
+
+            const totalKg = recomendacao * area;
+            const totalToneladas = totalKg / 1000;
+            const totalSacas = totalKg / 50; // Considerando sacos de 50kg
+
+            resultado.innerHTML = `
+                <strong>🧪 Resultado da Dosagem de Fertilizante:</strong><br>
+                Total necessário: <strong>${totalKg.toFixed(2)} kg</strong><br>
+                Equivalente: <strong>${totalToneladas.toFixed(3)} t</strong><br>
+                Sacos de 50kg: <strong>${totalSacas.toFixed(2)} sacos</strong><br>
+                Sacos de 25kg: <strong>${(totalKg/25).toFixed(2)} sacos</strong>
+            `;
+            resultado.style.display = 'block';
+        }
+
+        // ===== FINAL DAS FUNÇÕES DAS CALCULADORAS =====
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('agronexusLoggedIn') === 'true';
+            const userName = localStorage.getItem('agronexusUser') || 'Usuário';
+
+            if (isLoggedIn) {
+                // Atualizar menu se logado
+                const navLinks = document.querySelector('nav ul');
+                const loginLink = navLinks.querySelector('a[href="login.html"]');
+                if (loginLink) {
+                    loginLink.textContent = 'Minha Conta';
+                    const logoutLink = document.createElement('li');
+                    logoutLink.innerHTML = '<a href="#" id="logout-link">Sair</a>';
+                    navLinks.appendChild(logoutLink);
+
+                    document.getElementById('logout-link').addEventListener('click', (event) => {
+                        event.preventDefault();
+                        localStorage.removeItem('agronexusLoggedIn');
+                        localStorage.removeItem('agronexusUser');
+                        window.location.reload();
+                    });
+                }
+            }
+
+            // Inicializar carrinho
+            updateCartDisplay();
+        });
+
+        // Funções do Carrinho de Compras
+        function addToCart(productName, price) {
+            let cart = JSON.parse(localStorage.getItem('agronexusCart') || '[]');
+            const existingItem = cart.find(item => item.name === productName);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name: productName,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem('agronexusCart', JSON.stringify(cart));
+            updateCartDisplay();
+
+            // Feedback visual
+            showNotification(`${productName} adicionado ao carrinho!`, 'success');
+        }
+
+        function removeFromCart(productName) {
+            let cart = JSON.parse(localStorage.getItem('agronexusCart') || '[]');
+            cart = cart.filter(item => item.name !== productName);
+            localStorage.setItem('agronexusCart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cart = JSON.parse(localStorage.getItem('agronexusCart') || '[]');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const totalAmount = document.getElementById('total-amount');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-cart">Seu carrinho está vazio</p>';
+                cartTotal.style.display = 'none';
+                const checkoutOptions = document.getElementById('checkout-options');
+                if (checkoutOptions) checkoutOptions.style.display = 'none';
+                return;
+            }
+
+            let total = 0;
+            cartItems.innerHTML = '';
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <span class="cart-item-name">${item.name} (x${item.quantity})</span>
+                    <span class="cart-item-price">R$ ${itemTotal.toFixed(2).replace('.', ',')}</span>
+                    <button class="remove-item" onclick="removeFromCart('${item.name}')">×</button>
+                `;
+                cartItems.appendChild(itemElement);
+            });
+
+            totalAmount.textContent = total.toFixed(2).replace('.', ',');
+            cartTotal.style.display = 'block';
+            const checkoutOptions = document.getElementById('checkout-options');
+            if (checkoutOptions) checkoutOptions.style.display = 'block';
+        }
+
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('agronexusCart') || '[]');
+            if (cart.length === 0) {
+                showNotification('Seu carrinho está vazio!', 'error');
+                return;
+            }
+            const paymentMethod = document.getElementById('payment-method').value;
+            const address = document.getElementById('customer-address').value.trim();
+            const cep = document.getElementById('customer-cep').value.trim();
+
+            if (!paymentMethod) {
+                showNotification('Selecione a forma de pagamento!', 'error');
+                return;
+            }
+
+            if (!address) {
+                showNotification('Informe o endereço de entrega!', 'error');
+                return;
+            }
+
+            if (!cep) {
+                showNotification('Informe o CEP para entrega!', 'error');
+                return;
+            }
+
+            const isLoggedIn = localStorage.getItem('agronexusLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                showNotification('Faça login para finalizar a compra!', 'warning');
+                return;
+            }
+
+            // Simulação de checkout
+            showNotification(`Compra finalizada com sucesso via ${paymentMethod}!`, 'success');
+            localStorage.removeItem('agronexusCart');
+            updateCartDisplay();
+        }
+
+        function showNotification(message, type) {
+            // Criar elemento de notificação
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+
+            // Estilos da notificação
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '1rem 1.5rem',
+                borderRadius: '10px',
+                color: 'white',
+                fontWeight: '600',
+                zIndex: '9999',
+                animation: 'slideIn 0.3s ease',
+                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)'
+            });
+
+            // Cores por tipo
+            const colors = {
+                success: '#28a745',
+                error: '#dc3545',
+                warning: '#ffc107'
+            };
+            notification.style.backgroundColor = colors[type] || colors.success;
+
+            document.body.appendChild(notification);
+
+            // Remover após 3 segundos
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Adicionar estilos das notificações
+        const notificationStyles = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+
+        const style = document.createElement('style');
+        style.textContent = notificationStyles;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

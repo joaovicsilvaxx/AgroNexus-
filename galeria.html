@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria - AgroNexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+        }
+
+        /* Menu de navegação */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(45, 80, 22, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #81c784;
+        }
+
+        /* Hero Header */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.7) 0%, rgba(85, 139, 47, 0.7) 100%),
+                        url('https://source.unsplash.com/featured/1920x1080/?brazil,farm,agriculture');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(45, 80, 22, 0.95);
+                padding: 1rem;
+                display: none;
+            }
+
+            nav:hover ul {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 4rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #558b2f 0%, #81c784 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            object-fit: cover;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-info h3 {
+            color: #2d5016;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-info p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .gallery-button {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.75rem 1.4rem;
+            background: #2d5016;
+            color: white;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 500;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .gallery-button:hover {
+            background: #81c784;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #2d5016;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-link a {
+            color: #558b2f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="agronexus.html" class="logo">AgroNexus</a>
+        <ul>
+            <li><a href="agronexus.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Cadastrar</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Galeria de Projetos</p>
+            <h1 class="hero-title">AgroNexus</h1>
+        </div>
+    </section>
+
+    <main>
+        <div class="back-link">
+            <a href="agronexus.html">← Voltar para Home</a>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/agricultura-moderna-tech-pop-facebook.jpg" alt="Plantação de café no Brasil">
+                </div>
+                <div class="gallery-info">
+                    <h3>Plantação Moderna</h3>
+                    <p>Implementamos técnicas avançadas de plantio utilizando tecnologia de ponta, incluindo sistemas de semeadura de precisão e monitoramento em tempo real. Essas práticas aumentam significativamente a produtividade das lavouras, reduzem desperdícios de sementes e otimizam o uso de fertilizantes, resultando em colheitas mais abundantes e sustentáveis.</p>
+                    <a class="gallery-button" href="galeria-plantacao.html">Ver mais</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/colheita-de-soja-brasileira-na-lavoura.webp" alt="Colheita de cana-de-açúcar brasileira">
+                </div>
+                <div class="gallery-info">
+                    <h3>Colheita Eficiente</h3>
+                    <p>Nossos processos de colheita são otimizados para máxima eficiência, utilizando máquinas modernas e técnicas adequadas para cada tipo de cultura. O sistema reduz perdas e danos aos produtos, mantém a qualidade das colheitas e diminui o tempo de operação, garantindo que seus produtos cheguem ao mercado em perfeito estado.</p>
+                    <a class="gallery-button" href="galeria-colheita.html">Ver mais</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/drone-jacto-post.jpeg" alt="Drones monitorando lavoura brasileira">
+                </div>
+                <div class="gallery-info">
+                    <h3>Drones Agrícolas</h3>
+                    <p>A tecnologia de drones permite monitoramento aéreo de alta precisão das suas lavouras. Com câmeras multiespectrais e sensores avançados, identificamos problemas como pragas, doenças, falhas no plantio e irrigação inadequada. Os dados coletados geram mapas detalhados para tomadas de decisão mais inteligentes e rápidas.</p>
+                    <a class="gallery-button" href="galeria-drones.html">Ver mais</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/Dados-agricola.webp" alt="Trator em fazenda brasileira">
+                </div>
+                <div class="gallery-info">
+                    <h3>Análise de Dados Inteligente</h3>
+                    <p>Utilizamos inteligência artificial e big data para analisar padrões nas suas lavouras. Nossos algoritmos predizem produtividade, identificam as melhores épocas para plantio e colheita, e recomendam práticas otimizadas. Essa abordagem data-driven transforma dados brutos em insights valiosos para aumentar rentabilidade.</p>
+                    <a class="gallery-button" href="galeria-dados.html">Ver mais</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/2118897237d1c7df2a3c2db7a0ad73fc.jpeg" alt="Agricultura sustentável no Brasil">
+                </div>
+                <div class="gallery-info">
+                    <h3>Agricultura Sustentável</h3>
+                    <p>Promovemos práticas agrícolas que preservam o meio ambiente para futuras gerações. Implementamos rotação de culturas, compostagem, redução de pesticidas químicos e proteção do solo. Nossa abordagem sustentável não apenas protege os ecossistemas, mas também melhora a qualidade do solo e aumenta a resiliência das lavouras a longo prazo.</p>
+                    <a class="gallery-button" href="galeria-sustentavel.html">Ver mais</a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-image">
+                    <img src="imagens/irrigacao-de-precisao-uso-inteligente-da-agua-e-maior-produtividade.webp" alt="Irrigação inteligente no Brasil">
+                </div>
+                <div class="gallery-info">
+                    <h3>Irrigação Inteligente</h3>
+                    <p>Nossos sistemas automatizados de irrigação utilizam sensores de umidade do solo e previsão do tempo para otimizar o consumo de água. O sistema rega nas quantidades certas, nas horas ideais, economizando água (recurso cada vez mais escasso) e reduzindo custos com energia. Perfeito para propriedades de qualquer tamanho.</p>
+                    <a class="gallery-button" href="galeria-irrigacao.html">Ver mais</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AgroNexus - Transformando a Agricultura no Brasil</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('agronexusLoggedIn') === 'true';
+            const userName = localStorage.getItem('agronexusUser') || 'Usuário';
+
+            if (isLoggedIn) {
+                // Atualizar menu se logado
+                const navLinks = document.querySelector('nav ul');
+                const loginLink = navLinks.querySelector('a[href="login.html"]');
+                if (loginLink) {
+                    loginLink.textContent = 'Minha Conta';
+                    const logoutLink = document.createElement('li');
+                    logoutLink.innerHTML = '<a href="#" id="logout-link">Sair</a>';
+                    navLinks.appendChild(logoutLink);
+
+                    document.getElementById('logout-link').addEventListener('click', (event) => {
+                        event.preventDefault();
+                        localStorage.removeItem('agronexusLoggedIn');
+                        localStorage.removeItem('agronexusUser');
+                        window.location.reload();
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

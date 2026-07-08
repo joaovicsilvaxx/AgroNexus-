@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário Agrícola - AgroNexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; color: #333; background: #f5f5f5; }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(45,80,22,0.92); backdrop-filter: blur(10px); z-index: 1000; padding: 1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+        nav .logo { color: white; font-weight: 500; font-size:1.25rem; text-decoration:none; }
+        nav ul { display:flex; gap:1.5rem; list-style:none; }
+        nav a { color:white; text-decoration:none; font-weight:400; }
+        nav a:hover { color:#81c784; }
+        .hero { height: 70vh; background: linear-gradient(135deg, rgba(45,80,22,0.7), rgba(85,139,47,0.7)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600&h=900&fit=crop'); background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; text-align:center; color:white; position:relative; }
+        .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.35); }
+        .hero-content { position:relative; z-index:1; max-width:800px; padding:0 1.5rem; }
+        .hero-subtitle { text-transform:uppercase; letter-spacing:0.15rem; font-size:0.95rem; opacity:0.9; margin-bottom:1rem; }
+        .hero-title { font-size:3rem; font-weight:700; line-height:1.05; margin-bottom:1.5rem; }
+        .hero-button { display:inline-block; padding:1rem 2rem; background:#81c784; border-radius:999px; color:white; text-decoration:none; font-weight:500; transition:transform .3s ease, background .3s ease; }
+        .hero-button:hover { background:#66bb6a; transform:translateY(-2px); }
+        main { max-width:1020px; margin:calc(70vh + 3rem) auto 3rem; padding:0 2rem; }
+        .detail-section { background:white; border-radius:16px; box-shadow:0 18px 40px rgba(0,0,0,0.08); overflow:hidden; margin-bottom:2rem; }
+        .detail-img { width:100%; height:320px; object-fit:cover; }
+        .detail-body { padding:2rem; }
+        h2 { color:#2d5016; font-size:2rem; margin-bottom:1rem; font-weight:500; }
+        p { color:#444; line-height:1.8; margin-bottom:1rem; }
+        ul { margin-left:1.5rem; margin-top:1rem; color:#444; line-height:1.8; }
+        .highlight { color:#558b2f; font-weight:700; }
+        footer { background:#2d5016; color:white; text-align:center; padding:1.5rem; font-size:0.95rem; }
+        @media(max-width:768px){ .hero-title{font-size:2.3rem;} main{margin-top:4rem;} .detail-img{height:220px;} nav ul{gap:1rem; flex-wrap:wrap;} }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="agronexus.html" class="logo">AgroNexus</a>
+        <ul>
+            <li><a href="agronexus.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Cadastrar</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Calendário Agrícola</p>
+            <h1 class="hero-title">Planejando a safra com precisão</h1>
+            <a href="#details" class="hero-button">Ver conteúdo</a>
+        </div>
+    </section>
+
+    <main id="details">
+        <article class="detail-section"><div class="detail-body">
+                <h2>O que é o calendário agrícola?</h2>
+                <p>O calendário agrícola organiza, por mês e safra, as tarefas essenciais de plantio, irrigação, manejo e colheita. Em um país como o Brasil, ele ajuda a gerenciar as diferentes zonas climáticas, garantindo melhor uso do solo e maior produtividade.</p>
+                <p>Entre as vantagens estão:</p>
+                <ul>
+                    <li>Identificação das janelas ideais de plantio</li>
+                    <li>Redução de riscos climáticos e fitossanitários</li>
+                    <li>Melhor gestão do uso de insumos</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="detail-section"><div class="detail-body">
+                <h2>Como usar na prática</h2>
+                <p>O calendário deve ser adaptado por cultura, região e tipo de solo. Produtores podem combinar dados de clima local, histórico de chuva e informações de variedades para definir:</p>
+                <ul>
+                    <li>datas de plantio e colheita</li>
+                    <li>momentos de adubação</li>
+                    <li>janelas de controle de pragas</li>
+                </ul>
+                <p>Essa abordagem transforma o planejamento em ação eficiente, reduz custos e aumenta a rentabilidade.</p>
+            </div>
+        </article>
+
+        <article class="detail-section"><div class="detail-body">
+                <h2>Benefícios para o agronegócio brasileiro</h2>
+                <p>O calendário agrícola é especialmente valioso no Brasil por causa da diversidade de climas e culturas. Ele facilita:
+                </p>
+                <ul>
+                    <li>melhor sincronização entre plantio e mercado;</li>
+                    <li>redução de perdas por intempéries;</li>
+                    <li>uso mais eficiente da mão de obra.</li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>&copy; 2026 AgroNexus - Calendário Agrícola</footer>
+</body>
+</html>

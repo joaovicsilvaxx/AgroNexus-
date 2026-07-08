@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drones Agrícolas - AgroNexus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Roboto',sans-serif;color:#333;background:#f5f5f5;}
+        nav{position:fixed;top:0;width:100%;background:rgba(45,80,22,0.92);backdrop-filter:blur(10px);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;z-index:1000;}
+        nav .logo{color:white;text-decoration:none;font-weight:500;font-size:1.25rem;}
+        nav ul{display:flex;gap:1.5rem;list-style:none;}
+        nav a{color:white;text-decoration:none;font-weight:400;}
+        nav a:hover{color:#81c784;}
+        .hero{height:60vh;background:linear-gradient(135deg,rgba(45,80,22,0.8),rgba(85,139,47,0.8));display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative;}
+        .hero-content{max-width:780px;padding:0 1.5rem;}
+        .hero-title{font-size:3rem;font-weight:700;margin-bottom:1rem;}
+        .hero-subtitle{font-size:1rem;text-transform:uppercase;letter-spacing:.15rem;opacity:.85;margin-bottom:1rem;}
+        .hero-button{display:inline-block;padding:1rem 2rem;background:#81c784;color:white;text-decoration:none;font-weight:500;border-radius:999px;transition:.3s;}
+        .hero-button:hover{background:#66bb6a;}
+        main{max-width:1000px;margin:calc(60vh + 3rem) auto 3rem;padding:0 2rem;}
+        .content-card{background:white;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,0.08);padding:2rem;}
+        h1,h2{color:#2d5016;}
+        p{line-height:1.8;color:#555;margin-bottom:1rem;}
+        ul{margin-left:1.5rem;line-height:1.8;color:#555;}
+        footer{background:#2d5016;color:white;text-align:center;padding:1.5rem;font-size:.95rem;}
+        @media(max-width:768px){.hero-title{font-size:2.4rem;}main{margin-top:4rem;}}
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <a href="galeria.html" class="logo">AgroNexus</a>
+        <ul>
+            <li><a href="agronexus.html">Home</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Cadastrar</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Drones Agrícolas</p>
+            <h1 class="hero-title">Visão aérea que transforma o manejo</h1>
+            <a class="hero-button" href="#details">Ver detalhes</a>
+        </div>
+    </section>
+    <main id="details">
+        <div class="content-card">
+            <h2>Tecnologia aérea para produtividade</h2>
+            <p>Nossos drones agrícolas capturam imagens precisas e dados de plantas, solo e clima. Essa visão aérea acelera a identificação de problemas e permite decisões rápidas sobre irrigação, controle de pragas e manejo.</p>
+            <h2>O que você ganha</h2>
+            <ul>
+                <li>detecção precoce de doenças e pragas</li>
+                <li>mapas de vigor e saúde das culturas</li>
+                <li>estratégias de aplicação mais eficientes</li>
+            </ul>
+            <p>As rotinas com drones reduzem custos e impulsionam a eficiência, entregando resultados mais claros e sustentáveis para a operação agrícola.</p>
+        </div>
+    </main>
+    <footer>&copy; 2026 AgroNexus - Drones Agrícolas</footer>
+</body>
+</html>
